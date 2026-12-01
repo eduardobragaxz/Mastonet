@@ -207,3 +207,35 @@ public sealed record Account
     [JsonPropertyName("mute_expires_at")]
     public DateTime? MuteExpiresAt { get; init; }
 }
+
+public sealed record AccountState
+{
+    /// <summary>
+    /// Whether the current account is fully usable.
+    /// </summary>
+    [JsonPropertyName("functional")]
+    public bool Functional { get; init; }
+
+    /// <summary>
+    /// Whether the current account has confirmed their email address.
+    /// </summary>
+    [JsonPropertyName("confirmed")]
+    public bool Confirmed { get; init; }
+
+    /// <summary>
+    /// Whether the current account has been approved by a moderator.
+    /// </summary>
+    [JsonPropertyName("approved")]
+    public bool Approved { get; init; }
+
+    /// <summary>
+    /// Localized string explaining why the account is not functional, if applicable.
+    /// </summary>
+    [JsonPropertyName("error")]
+    public bool Error { get; init; }
+    /// <summary>
+    /// Reason why the account is not functional, if applicable. Expressed as a code. Additional reasons can be added in the future.
+    /// </summary>
+    [JsonPropertyName("error_code")]
+    public bool ErrorCode { get; init; }
+}
